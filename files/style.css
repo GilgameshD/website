@@ -87,27 +87,12 @@ img.shadow {
   margin-bottom: 0;
 }
 
-.publication-thumbnail {
-  display: block;
-  width: min(100%, 220px);
-  height: auto;
-  margin-bottom: 8px;
-}
 
 @media (min-width: 992px) {
   .publication-entry {
     display: flex;
   }
 
-  .publication-thumbnail {
-    position: absolute;
-    inset: 0 15px;
-    width: calc(100% - 30px);
-    height: 100%;
-    margin-bottom: 0;
-    object-fit: contain;
-    object-position: center;
-  }
 }
 
 @media (max-width: 1000px) { /* Adjusts for devices with screens up to 768px wide */
@@ -129,9 +114,27 @@ img.shadow {
   }
 }
 
-/* Keep the Alpamayo previews centered horizontally. */
-#paper-alpamayo2 img,
-#paper-alpamayo-robotics img {
+/* Enlarged publication preview; thumbnails retain their inline sizing. */
+.publication-preview {
+  position: fixed;
+  z-index: 1000;
+  width: min(520px, calc(100vw - 32px));
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #e3e7eb;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .22);
+  pointer-events: none;
+}
+
+.publication-preview[hidden] {
+  display: none;
+}
+
+.publication-preview img {
   display: block;
-  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 50px);
+  object-fit: contain;
 }
